@@ -3,136 +3,153 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="https://pyscript.net/releases/2024.3.1/core.css" />
-<script type="module" src="https://pyscript.net/releases/2024.3.1/core.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/
-bootstrap.min.css">
+<link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css">
+<script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap"
-rel="stylesheet">
-<title>2nd Quarter | Drill 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+<title>Basketball Varsity Club | Club Members</title>
 <style>
-.site-nav {
-background: linear-gradient(90deg, #7a0c1e, #b3122b 50%, #7a0c1e);
-border-bottom: 3px solid #f0b323;
-box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
-font-family: 'Orbitron', sans-serif;
+:root {
+--gold: #ffe52b; --gold-light: #fff3bd; --steel: #154e55;
+--steel-light: #d7f0e2; --arc: #61c9c0; --ink: #123f46;
 }
+* { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; }
+body {
+min-height: 100vh; display: flex; flex-direction: column;
+font-family: 'Rajdhani', sans-serif; color: var(--ink);
+background: radial-gradient(circle at 50% 0%, rgba(255,229,43,.48), transparent 55%), linear-gradient(180deg,#fff8d8 0%,#c9ece1 100%);
+}
+.site-nav {
+position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: wrap;
+align-items: center; justify-content: space-between; gap: .5rem 1rem;
+padding: .6rem clamp(1rem,4vw,1.5rem);
+background: linear-gradient(90deg,var(--arc),var(--gold) 50%,var(--arc));
+border-bottom: 3px solid var(--steel); box-shadow: 0 4px 18px rgba(18,63,70,.25);
+font-family: 'Rajdhani',sans-serif;
+}
+.site-nav .container-fluid { display: contents; }
 .site-nav .navbar-brand {
-display: flex;
-align-items: center;
-gap: 0.7rem;
-font-weight: 800;
-font-size: 1rem;
-letter-spacing: 0.12em;
-text-transform: uppercase;
-color: #ffd966;
+display: flex; align-items: center; gap: .7rem; margin: 0;
+font-family: 'Orbitron',sans-serif; font-weight: 800; font-size: 1rem;
+letter-spacing: .12em; color: var(--ink); text-decoration: none;
 }
 .site-nav .mini-reactor {
-width: 28px;
-height: 28px;
-border-radius: 50%;
-background: radial-gradient(circle, #fff 0%, #7df9ff 35%, #1b6f78 70%, #0b2f33 100%);
-border: 2px solid #f0b323;
-box-shadow: 0 0 10px #7df9ff;
-}
-.site-nav .nav-link {
-padding: 0.55rem 1rem;
-font-weight: 600;
-font-size: 0.78rem;
-letter-spacing: 0.1em;
-text-transform: uppercase;
-color: #ffd966;
-background: rgba(0, 0, 0, 0.25);
-border: 1px solid transparent;
-border-radius: 6px;
-transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
-}
-.site-nav .nav-link:hover {
-color: #ffd966;
-background: rgba(0, 0, 0, 0.5);
-border-color: #f0b323;
-box-shadow: 0 0 12px rgba(240, 179, 35, 0.45);
-}
-.site-nav .nav-link.active {
-color: #15161a;
-background: #f0b323;
-border-color: #ffd966;
-}
-.site-nav .nav-link:focus-visible,
-.site-nav .navbar-toggler:focus-visible {
-outline: 2px solid #7df9ff;
-outline-offset: 2px;
-box-shadow: none;
+width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+border: 0; border-radius: 0; background: none; box-shadow: none; font-size: 28px;
 }
 .site-nav .navbar-toggler {
-border-color: #f0b323;
-background: rgba(0, 0, 0, 0.3);
+display: block; padding: .45rem .8rem; color: var(--ink);
+background: rgba(255,255,255,.55); border: 1px solid var(--steel); border-radius: 6px;
 }
-.site-nav .navbar-toggler-icon {
-filter: invert(85%) sepia(40%) saturate(900%) hue-rotate(2deg);
+.site-nav .navbar-toggler-icon { filter: none; }
+.site-nav .navbar-collapse { display: none; flex-basis: 100%; justify-content: flex-end; }
+.site-nav .navbar-collapse.show { display: flex; }
+.site-nav .navbar-nav { gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.site-nav .nav-link {
+display: block; padding: .55rem 1rem; margin: 0; text-align: center;
+font-family: 'Orbitron',sans-serif; font-size: .95rem; font-weight: 600;
+letter-spacing: .1em; color: var(--ink); text-decoration: none; background: rgba(255,255,255,.48);
+border: 1px solid transparent; border-radius: 6px;
+}
+.site-nav .nav-link:hover { color: var(--ink); background: rgba(255,255,255,.8); border-color: var(--gold); }
+.site-nav .nav-link.active { color: var(--ink); background: var(--gold); border-color: var(--gold-light); }
+.site-nav .nav-link:focus-visible, .site-nav .navbar-toggler:focus-visible { outline: 2px solid var(--steel); outline-offset: 3px; box-shadow: none; }
+.club-header { text-align: center; padding: 2rem 1rem .5rem; }
+.club-header .basketball { display: block; margin-bottom: .4rem; font-size: 3rem; line-height: 1.2; }
+.club-header h1 {
+margin: 0; font-family: 'Orbitron',sans-serif; font-weight: 800;
+font-size: clamp(1.3rem,4vw,2rem); letter-spacing: .1em; text-transform: uppercase;
+color: var(--steel); text-shadow: 0 0 12px rgba(255,229,43,.65);
+}
+.club-header p { margin: .35rem 0 0; letter-spacing: .18em; text-transform: uppercase; color: #39777a; }
+.club-main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 1.5rem 1rem 2rem; }
+.club-main h2 { margin: 0 0 1.25rem; font: 600 1.15rem/1.5 'Orbitron',sans-serif; text-align: center; color: var(--steel); }
+.club-main form {
+width: 100%; max-width: 420px; margin: 0 0 1.5rem !important; padding: 2rem;
+background: linear-gradient(145deg,#fffdf0,var(--steel-light)); border: 2px solid var(--arc);
+border-top: 6px solid var(--gold); border-radius: 12px;
+box-shadow: 0 10px 30px rgba(18,63,70,.2),inset 0 0 20px rgba(255,229,43,.16);
+}
+.club-main form input[type="text"] {
+width: 100%; height: auto; margin: 0 0 1rem; padding: .8rem 1rem;
+font: 1.1rem 'Rajdhani',sans-serif; color: var(--ink); background: #fffef7;
+border: 1px solid #8bcfc2; border-radius: 6px;
+}
+.club-main form input[type="text"]::placeholder { color: #668f8c; }
+.club-main form input[type="text"]:focus { border-color: var(--steel); box-shadow: 0 0 10px rgba(97,201,192,.55); outline: none; }
+.club-main form .btn {
+width: 100%; padding: .85rem; font: 600 1rem 'Orbitron',sans-serif;
+letter-spacing: .12em; text-transform: uppercase; color: var(--ink);
+background: linear-gradient(180deg,var(--gold),var(--arc)); border: 2px solid var(--steel); border-radius: 6px;
+}
+.club-main form .btn:hover { color: var(--ink); transform: translateY(-2px); box-shadow: 0 0 18px rgba(97,201,192,.7); }
+#output {
+width: 100%; max-width: 420px; margin: 0 !important; padding: 1rem 1.25rem !important;
+font-size: 1.2rem !important; font-weight: 600; text-align: center; color: var(--ink) !important;
+background: rgba(255,243,189,.72) !important; border-left: 5px solid var(--arc); border-radius: 6px;
+box-shadow: 0 0 14px rgba(21,78,85,.18);
+}
+#output:empty { display: none; }
+.site-footer {
+padding: 1.2rem 1rem; color: var(--gold-light); text-align: center;
+background: linear-gradient(90deg,#154e55,#237c78,#154e55); border-top: 4px solid var(--gold);
+}
+.site-footer span { color: var(--gold-light); }
+@media (min-width: 992px) {
+.site-nav .navbar-toggler { display: none; }
+.site-nav .navbar-collapse { display: flex !important; flex-basis: auto; }
+.site-nav .navbar-nav { flex-direction: row; }
 }
 @media (max-width: 991.98px) {
-.site-nav .nav-link { text-align: center; margin-top: 0.4rem; }
+.site-nav .navbar-nav { width: 100%; flex-direction: column; }
+.site-nav .navbar-toggler-icon {
+display: inline-block; width: 1.5em; height: 1.5em; vertical-align: middle;
+background: linear-gradient(var(--ink),var(--ink)) center 25% / 100% 2px no-repeat,
+linear-gradient(var(--ink),var(--ink)) center / 100% 2px no-repeat,
+linear-gradient(var(--ink),var(--ink)) center 75% / 100% 2px no-repeat;
 }
-.site-footer {
-text-align: center;
-padding: 1.2rem 1rem;
-font-size: 0.95rem;
-letter-spacing: 0.08em;
-color: #d6d6d6;
-background: linear-gradient(90deg, #7a0c1e, #b3122b, #7a0c1e);
-border-top: 4px solid #f0b323;
 }
-.site-footer span { color: #ffd966; font-weight: 600; }
+@media (max-width: 420px) {
+.site-nav .navbar-brand { font-size: .78rem; letter-spacing: .06em; }
+.club-main form { padding: 1.4rem; }
+}
 </style>
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body>
 <nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Main navigation">
 <div class="container-fluid px-3 px-lg-4">
-<a class="navbar-brand" href="index.html">
-<span class="mini-reactor" aria-hidden="true"></span>
-ICT Club
-</a>
-<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-data-bs-target="#mainNav" aria-controls="mainNav"
-aria-expanded="false" aria-label="Toggle navigation">
+<a class="navbar-brand" href="index.html"><span class="mini-reactor" aria-hidden="true">🏀</span>Basketball Varsity Club</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
 <span class="navbar-toggler-icon"></span>
 </button>
-<div class="collapse navbar-collapse justify-content-end" id="mainNav">
-<ul class="navbar-nav gap-lg-1">
+<div class="collapse navbar-collapse" id="mainNav">
+<ul class="navbar-nav">
 <li class="nav-item"><a class="nav-link" href="index.html">Homepage</a></li>
-<li class="nav-item"><a class="nav-link" href="element-checker.html">Element
-Checker</a></li>
-<li class="nav-item"><a class="nav-link active" href="club-members.html" ariacurrent="page">School Club Members</a></li>
-<li class="nav-item"><a class="nav-link" href="creator.html">Meet the Creator</
-a></li>
+<li class="nav-item"><a class="nav-link" href="element-checker.html">Element Checker</a></li>
+<li class="nav-item"><a class="nav-link active" href="club-members.html" aria-current="page">School Club Members</a></li>
+<li class="nav-item"><a class="nav-link" href="creator.html">Meet the Creator</a></li>
 </ul>
 </div>
 </div>
 </nav>
-<div class="container mt-5 mb-5 flex-grow-1">
-<h3 class="mb-4">Add new club member:</h3>
-<form class="mb-4">
-<div class="mb-3">
-<input type="text" id="first_name" class="form-control" placeholder="Enter the first
-name">
-</div>
-<div class="mb-3">
-<input type="text" id="last_name" class="form-control" placeholder="Enter the last
-name">
-</div>
-<input type="button" value="Submit" py-click="result_checker" class="btn btn-primary">
+<header class="club-header">
+<span class="basketball" aria-hidden="true">🏀</span>
+<h1>Basketball Varsity Club</h1>
+<p>Club Member Registration</p>
+</header>
+<main class="club-main">
+<form>
+<h2>Add a new club member</h2>
+<input type="text" id="first_name" placeholder="Enter your First Name" aria-label="First name">
+<input type="text" id="last_name" placeholder="Enter your Last Name" aria-label="Last name">
+<input type="button" value="Submit" py-click="result_checker" class="btn">
 </form>
-<div id="output" class="p-3 rounded" style="background-color: crimson; color: chartreuse;
-font-size: 20px;"></div>
-</div>
-<footer class="site-footer">
-&copy; 2026 <span>ICT Club</span> &bull; Drill 2 &bull; 2nd Quarter
-</footer>
+<div id="output" aria-live="polite"></div>
+</main>
+<footer class="site-footer">&copy; 2026 <span>Basketball Varsity Club</span> &bull; Club Members</footer>
 <py-script src="main.py"></py-script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

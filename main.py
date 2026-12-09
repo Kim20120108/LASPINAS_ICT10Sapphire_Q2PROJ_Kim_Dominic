@@ -3,6 +3,8 @@ from pyscript import document
 
 
 club_members = [
+    "Jane Doe",
+    "John Doe",
     "Yohan Kim",
     "Joshery Pogoy",
     "Arturo Santos",
